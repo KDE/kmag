@@ -9,14 +9,14 @@ msgstr ""
 "Project-Id-Version: kmag\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-10-16 00:42+0000\n"
-"PO-Revision-Date: 2026-10-19 15:12+0200\n"
+"PO-Revision-Date: 2026-11-29 12:22+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.08.3\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #, kde-format
@@ -138,17 +138,17 @@ msgstr ""
 #: kmag.cpp:117
 #, kde-format
 msgid "&Save Snapshot As..."
-msgstr "Запис &като..."
+msgstr "Запазване &като..."
 
 #: kmag.cpp:120
 #, kde-format
 msgid "Saves the zoomed view to an image file."
-msgstr "Запис на изображението във файл."
+msgstr "Запазване на изображението във файл."
 
 #: kmag.cpp:121
 #, kde-format
 msgid "Save image to a file"
-msgstr "Запис на изображението във файл"
+msgstr "Запазване на изображението във файл"
 
 #: kmag.cpp:124
 #, kde-format
@@ -356,7 +356,7 @@ msgstr "Режим на симулация на цветна слепота"
 #: kmag.cpp:553
 #, kde-format
 msgid "Save Snapshot As"
-msgstr "Запис като"
+msgstr "Запазване като"
 
 #: kmag.cpp:567
 #, kde-format
