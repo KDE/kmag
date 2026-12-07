@@ -7,7 +7,7 @@
 # Mikko Piippo <piippo@cc.helsinki.fi>, 2007.
 # Jorma Karvonen <karvonen.jorma@gmail.com>, 2009.
 # Lasse Liehu <lasse.liehu@gmail.com>, 2010, 2012, 2013.
-# Tommi Nieminen <translator@legisign.org>, 2011, 2017.
+# SPDX-FileCopyrightText: 2011, 2017, 2026 Tommi Nieminen <translator@legisign.org>
 # Copyright © 2003, 2004, 2005, 2006, 2007 Free Software Foundation, Inc.
 #
 # KDE Finnish translation sprint participants:
@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kmag\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-10-16 00:42+0000\n"
-"PO-Revision-Date: 2017-12-11 19:11+0200\n"
+"PO-Revision-Date: 2026-11-06 19:00+0200\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
 "Language: fi\n"
@@ -26,18 +26,20 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Lokalize 25.04.0\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
 msgid "Your names"
-msgstr "Teemu Rytilahti, Ilpo Kantonen, Mikko Piippo, Jorma Karvonen"
+msgstr ""
+"Teemu Rytilahti, Ilpo Kantonen, Mikko Piippo, Jorma Karvonen, Tommi Nieminen"
 
 #, kde-format
 msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr ""
 "teemu.rytilahti@kde-fi.org, ilpo@iki.fi, mikko.piippo@helsinki.fi, karvonen."
-"jorma@gmail.com"
+"jorma@gmail.com, translator@legisign.org"
 
 #: kmag.cpp:52
 #, kde-format
@@ -442,12 +444,15 @@ msgid ""
 "built-in shortcuts to zoom in: <shortcut>Meta + Plus/Minus</shortcut> and "
 "<shortcut>Meta + Ctrl + [scroll]</shortcut>"
 msgstr ""
+"Työpöydän kaappaaminen epäonnistui. Jos käytössä on Plasma Wayland, voi "
+"kokeilla sisään rakennettuja lähennyspikanäppäimiä: <shortcut>Meta + Plus/"
+"Miinus</shortcut> ja <shortcut>Meta + Ctrl + [vieritys]</shortcut>"
 
 #: kmag.cpp:618
 #, kde-format
 msgctxt "@title:window"
 msgid "Unsupported Platform"
-msgstr ""
+msgstr "Ei-tuettu alusta"
 
 #: kmagselrect.cpp:198
 #, kde-format
