@@ -7,6 +7,7 @@
 // application specific includes
 #include "kmagzoomview.h"
 #include "colorsim.h"
+#include "kwinintegration.h"
 
 // include files for Qt
 #include <QApplication>
@@ -90,6 +91,14 @@ KMagZoomView::KMagZoomView(QWidget *parent, const char *name)
   m_shiftKeyPressed = false;
   m_refreshSwitch = true;
   m_refreshSwitchStateOnHide = m_refreshSwitch;
+
+  if (KWinIntegration::isNeeded()) {
+    m_kwin = new KWinIntegration(this);
+    connect(m_kwin, &KWinIntegration::frameGrabbed, this, [this](const QImage &image, const QRect &rect) {
+      showGrabbedFrame(QPixmap::fromImage(image), rect);
+    });
+    connect(m_kwin, &KWinIntegration::grabFailed, this, &KMagZoomView::grabFailed);
+  }
 
   // set the refresh rate
   setRefreshRate(10);
@@ -377,7 +386,7 @@ void KMagZoomView::paintMouseCursor(QPaintDevice *dev, const QPoint &mousePos)
     {
       // 3. Actual cursor
       // Get the current cursor type
-      QWidget *dummy  = QApplication::topLevelAt(QCursor::pos());
+      QWidget *dummy  = QApplication::topLevelAt(globalCursorPos());
       if(!dummy)
         break;
       switch(this->cursor().shape())  {
@@ -420,7 +429,7 @@ QPoint KMagZoomView::calcMousePos(bool updateMousePos)
 {
   // get position of mouse wrt selRect
   if(updateMousePos) { // get a new position only if asked
-    m_latestCursorPos = QCursor::pos();
+    m_latestCursorPos = globalCursorPos();
     m_latestCursorPos -= QPoint(m_selRect.x(), m_selRect.y());
   }
 
@@ -904,7 +913,7 @@ void KMagZoomView::grabFrame()
 
     if(m_followMouse) {
         // set new center to be the current mouse position
-        newCenter = QCursor::pos();
+        newCenter = globalCursorPos();
 #if HAVE_QACCESSIBILITYCLIENT
     } else if(m_followFocus) {
         // set the new center to the current keyboard cursor position
@@ -944,7 +953,16 @@ void KMagZoomView::grabFrame()
   // define a normalized rectangle
   QRect selRect = m_selRect.normalized();
 
-  auto cursorPos = QCursor::pos();
+  if (m_kwin) {
+    // On Wayland, ask KWin for the screen contents; showGrabbedFrame() is
+    // called asynchronously once they arrive. Skip this frame if the previous
+    // request is still being processed.
+    if (!m_kwin->isBusy())
+      m_kwin->grab(selRect);
+    return;
+  }
+
+  auto cursorPos = globalCursorPos();
   {
     // The cursor position (QPoint) for some reason may be equal to the width or height of the screen,
     // for example (1920, foo) or (bar, 1080) for Full HD. At the same time, the geometry rectangle (QRect)
@@ -965,16 +983,32 @@ void KMagZoomView::grabFrame()
   }
 
   // grab screenshot from the screen and put it in the pixmap
-  m_coloredPixmap = screen->grabWindow(
+  const QPixmap pixmap = screen->grabWindow(
     0,  // WId == 0 is interpreted as the root window / desktop
     selRect.x() - screen->geometry().left(),
     selRect.y() - screen->geometry().top(),
     selRect.width(), selRect.height());
 
-  if (m_coloredPixmap.isNull()) {
+  if (pixmap.isNull()) {
     Q_EMIT grabFailed();
     return;
   }
+
+  showGrabbedFrame(pixmap, selRect);
+}
+
+QPoint KMagZoomView::globalCursorPos() const
+{
+  return m_kwin ? m_kwin->cursorPos() : QCursor::pos();
+}
+
+void KMagZoomView::showGrabbedFrame(const QPixmap &pixmap, const QRect &selRect)
+{
+  // the refresh may have been switched off while a grab was in flight
+  if (!m_refreshSwitch)
+    return;
+
+  m_coloredPixmap = pixmap;
 
   // colorize the grabbed pixmap
   if (m_colormode != 0)
@@ -984,11 +1018,17 @@ void KMagZoomView::grabFrame()
   QRect viewRect = rect();
   viewRect.translate(mapTo(window(), QPoint(0, 0)));
   viewRect.translate(-selRect.topLeft());
-  viewRect.translate(window()->geometry().topLeft());
+  if (m_kwin) {
+    // Wayland clients do not know their global position, KWin tells us
+    const QRect windowGeometry = m_kwin->windowGeometry();
+    viewRect = windowGeometry.isNull() ? QRect() : viewRect.translated(windowGeometry.topLeft());
+  } else {
+    viewRect.translate(window()->geometry().topLeft());
+  }
   QRegion region(viewRect);
 
-  // ... but exclude own popups ...
-  const QList<QWidget *> siblings = QApplication::topLevelWidgets();
+  // ... but exclude own popups (their global position is unknown on Wayland) ...
+  const QList<QWidget *> siblings = m_kwin ? QList<QWidget *>() : QApplication::topLevelWidgets();
   for (QWidget *sibling : siblings) {
     if (sibling != window() && (sibling->windowType() & Qt::Window) && sibling->isVisible()) {
       QRect rect = sibling->frameGeometry();

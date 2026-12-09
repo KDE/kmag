@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "kmag.h"
+#include "kwinintegration.h"
 
 // include files for Qt
 #include <QApplication>
@@ -613,9 +614,15 @@ void KmagApp::slotGrabFailed()
   static bool dialogShown = false;
   if (!dialogShown) {
     dialogShown = true;
-    KMessageBox::error(this,
-                       xi18nc("@info:usagetip", "Grabbing the desktop failed. If you are on Plasma Wayland, instead try the built-in shortcuts to zoom in: <shortcut>Meta + Plus/Minus</shortcut> and <shortcut>Meta + Ctrl + [scroll]</shortcut>"),
-                       i18nc("@title:window", "Unsupported Platform"));
+    if (KWinIntegration::isWaylandSession()) {
+      KMessageBox::error(this,
+                         xi18nc("@info:usagetip", "Grabbing the desktop failed. On Wayland, KMag needs KWin to grant it permission to take screenshots, which requires KMag to be properly installed together with its desktop file. Alternatively, try the built-in shortcuts to zoom in: <shortcut>Meta + Plus/Minus</shortcut> and <shortcut>Meta + Ctrl + [scroll]</shortcut>"),
+                         i18nc("@title:window", "Screenshot Permission Denied"));
+    } else {
+      KMessageBox::error(this,
+                         xi18nc("@info:usagetip", "Grabbing the desktop failed."),
+                         i18nc("@title:window", "Unsupported Platform"));
+    }
   }
 }
 

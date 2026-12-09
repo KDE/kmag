@@ -21,6 +21,7 @@ target_sources(kmag PRIVATE
     kmagselrect.cpp kmagselrect.h
     kmag.cpp kmag.h
     colorsim.cpp colorsim.h
+    kwinintegration.cpp kwinintegration.h
     main.cpp
 
     kmag.qrc
@@ -34,6 +35,7 @@ target_link_libraries(kmag
     Qt6::Core
     Qt6::Widgets
     Qt6::PrintSupport
+    Qt6::DBus
 )
 
 if(QAccessibilityClient6_FOUND)
@@ -42,5 +44,12 @@ endif()
 
 install(TARGETS kmag ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
 
-install(PROGRAMS org.kde.kmag.desktop  DESTINATION  ${KDE_INSTALL_APPDIR})
+# On Wayland KWin only grants access to its ScreenShot2 interface to applications
+# whose desktop file lists it and whose Exec= line resolves to the calling executable,
+# so use the absolute install path here.
+file(READ org.kde.kmag.desktop KMAG_DESKTOP_FILE)
+string(REGEX REPLACE "\nExec=kmag\n" "\nExec=${KDE_INSTALL_FULL_BINDIR}/kmag\n" KMAG_DESKTOP_FILE "${KMAG_DESKTOP_FILE}")
+file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/org.kde.kmag.desktop "${KMAG_DESKTOP_FILE}")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS org.kde.kmag.desktop)
+install(PROGRAMS ${CMAKE_CURRENT_BINARY_DIR}/org.kde.kmag.desktop  DESTINATION  ${KDE_INSTALL_APPDIR})
 install(FILES org.kde.kmag.metainfo.xml DESTINATION ${KDE_INSTALL_METAINFODIR})

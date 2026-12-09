@@ -21,6 +21,7 @@
 #include <QMouseEvent>
 
 //class KMagSelRect;
+class KWinIntegration;
 #include "kmagselrect.h"
 
 #include "focustrackconfig.h"
@@ -179,6 +180,14 @@ class KMagZoomView : public QAbstractScrollArea
     void setupMatrix();
 
   private:
+    /// Global cursor position, also on Wayland
+    QPoint globalCursorPos() const;
+
+    /// Colorizes a freshly grabbed frame, masks out our own window and displays it
+    void showGrabbedFrame(const QPixmap &pixmap, const QRect &selRect);
+
+    /// Screen grabbing and cursor tracking through KWin, used on Wayland only
+    KWinIntegration *m_kwin = nullptr;
 
 #if HAVE_QACCESSIBILITYCLIENT
     /// Global Accessibility Registry
