@@ -6,13 +6,14 @@
 # Viesturs Zarins <viesturs.zarins@mii.lu.lv>, 2008.
 # Viesturs Zariņš <viesturs.zarins@mii.lu.lv>, 2009.
 # SPDX-FileCopyrightText: 2025 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kmag\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-10-16 00:42+0000\n"
-"PO-Revision-Date: 2025-01-28 14:17+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-20 12:40+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -66,7 +67,7 @@ msgstr "Ļ&oti augsta"
 #, kde-format
 msgctxt "No color-blindness simulation, i.e. 'normal' vision"
 msgid "&Normal"
-msgstr "&Normāla"
+msgstr "&Parasta"
 
 #: kmag.cpp:60
 #, kde-format
@@ -126,7 +127,7 @@ msgstr "&Apturēt"
 #: kmag.cpp:110
 #, kde-format
 msgid "Click to stop window refresh"
-msgstr "Klikšķiniet, lai apturētu loga atjaunināšanu"
+msgstr "Klikšķiniet, lai apturētu loga atsvaidzināšanu"
 
 #: kmag.cpp:111
 #, kde-format
@@ -200,7 +201,7 @@ msgstr "Ja ir ieslēgts, tad palielina apgabalu ap peles kursoru"
 #: kmag.cpp:148
 #, kde-format
 msgid "&Follow Focus Mode"
-msgstr "Sekot &pelei"
+msgstr "Sekot &fokusam"
 
 #: kmag.cpp:152
 #, kde-format
@@ -215,12 +216,12 @@ msgstr "Palielināt apgabalu ap tastatūras kursoru"
 #: kmag.cpp:154
 #, kde-format
 msgid "If selected, the area around the keyboard cursor is magnified"
-msgstr "Ja ir ieslēgts, tad palielina apgabalu ap peles kursoru"
+msgstr "Ja ir ieslēgts, tad palielina apgabalu ap tastatūras kursoru"
 
 #: kmag.cpp:158
 #, kde-format
 msgid "Se&lection Window Mode"
-msgstr "Loga izvē&les režīms"
+msgstr "Atlasīšanas &loga režīms"
 
 #: kmag.cpp:162
 #, kde-format
@@ -326,7 +327,7 @@ msgstr "Pagriešanas pakāpe"
 #: kmag.cpp:210
 #, kde-format
 msgid "&Refresh"
-msgstr "&Atjaunināšana"
+msgstr "&Atsvaidzināšana"
 
 #: kmag.cpp:213
 #, kde-format
@@ -334,13 +335,13 @@ msgid ""
 "Select the refresh rate. The higher the rate, the more computing power (CPU) "
 "will be needed."
 msgstr ""
-"Izvēlieties atjaunināšanas biežumu. Jo lielāks biežums, jo būs nepieciešami "
-"lielāki datora resursi (CPU)."
+"Izvēlieties atsvaidzināšanas biežumu. Jo lielāks biežums, jo būs "
+"nepieciešami lielāki datora resursi (CPU)."
 
 #: kmag.cpp:214
 #, kde-format
 msgid "Refresh rate"
-msgstr "Atjaunināšanas biežums"
+msgstr "Atsvaidzināšanas biežums"
 
 #: kmag.cpp:216
 #, kde-format
@@ -433,12 +434,15 @@ msgid ""
 "built-in shortcuts to zoom in: <shortcut>Meta + Plus/Minus</shortcut> and "
 "<shortcut>Meta + Ctrl + [scroll]</shortcut>"
 msgstr ""
+"Neizdevās tvert darbvirsmu. Ja izmantojat „Plasma Wayland“, mēģiniet "
+"iebūvētās tuvināšanas saīsnes: <shortcut>Meta + Plus/Minus</shortcut> un "
+"<shortcut>Meta + Ctrl + [ritināšana]</shortcut>"
 
 #: kmag.cpp:618
 #, kde-format
 msgctxt "@title:window"
 msgid "Unsupported Platform"
-msgstr ""
+msgstr "Neatbalstīta platforma"
 
 #: kmagselrect.cpp:198
 #, kde-format
@@ -454,7 +458,7 @@ msgstr "KMagnifier"
 #: kmagui.rc:3
 #, kde-format
 msgid "Main Toolbar"
-msgstr "Pamata rīkjosla"
+msgstr "Galvenā rīkjosla"
 
 #. i18n: ectx: ToolBar (viewToolBar)
 #: kmagui.rc:6
@@ -513,8 +517,8 @@ msgid ""
 "Copyright 2003-2004 Olaf Schmidt\n"
 "Copyright 2008 Matthew Woehlke"
 msgstr ""
-"Autortiesības 2001—2003 Sarang Lakare\n"
-"Autortiesības 2003—2004 Olaf Schmidt\n"
+"Autortiesības 2001–2003 Sarang Lakare\n"
+"Autortiesības 2003–2004 Olaf Schmidt\n"
 "Autortiesības 2008 Matthew Woehlke"
 
 #: main.cpp:45
