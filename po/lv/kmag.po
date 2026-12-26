@@ -12,16 +12,16 @@ msgstr ""
 "Project-Id-Version: kmag\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-10-16 00:42+0000\n"
-"PO-Revision-Date: 2026-12-20 12:40+0200\n"
+"PO-Revision-Date: 2026-12-23 10:47+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 24.12.1\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
+"X-Generator: Poedit 3.10\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -136,7 +136,7 @@ msgid ""
 "display. Stopping the update will zero the processing power required (CPU "
 "usage)"
 msgstr ""
-"Uzklikšķinot uz šīs ikonas, sistēma <b>sāks</b> / <b>apturēs</b> ekrāna "
+"Noklikšķinot uz šīs ikonas, sistēma <b>sāks</b> / <b>apturēs</b> ekrāna "
 "atjaunināšanas procesu. Apturēšanas laikā dators (CPU) netiks noslogots."
 
 #: kmag.cpp:117
@@ -157,12 +157,12 @@ msgstr "Saglabā attēlu datnē"
 #: kmag.cpp:124
 #, kde-format
 msgid "Click on this button to print the current zoomed view."
-msgstr "Klikšķiniet uz šīs pogas, lai izdrukātu pietuvināto skatu."
+msgstr "Noklikšķiniet uz šīs pogas, lai izdrukātu tuvināto skatu."
 
 #: kmag.cpp:127 kmag.cpp:128
 #, kde-format
 msgid "Quits the application"
-msgstr "Iziet no programmas"
+msgstr "Iziet no lietotnes"
 
 #: kmag.cpp:131
 #, kde-format
@@ -171,12 +171,12 @@ msgid ""
 "you can paste in other applications."
 msgstr ""
 "Klikšķiniet uz šīs pogas, lai saglabātu pietuvināto skatu starpliktuvē, no "
-"kuras to ir iespējams ielīmēt citās programmās."
+"kuras to ir iespējams ielīmēt citās lietotnēs."
 
 #: kmag.cpp:132
 #, kde-format
 msgid "Copy zoomed image to clipboard"
-msgstr "Kopē pietuvināto attēlu starpliktuvē"
+msgstr "Kopē tuvināto attēlu starpliktuvē"
 
 #: kmag.cpp:138
 #, kde-format
@@ -287,7 +287,7 @@ msgstr "„KMagnifier“ logs vienmēr būs virs citiem logiem."
 #: kmag.cpp:190
 #, kde-format
 msgid "Click on this button to <b>zoom-in</b> on the selected region."
-msgstr "Klikšķiniet uz šīs pogas, lai <b>pietuvinātu</b> izvēlēto reģionu."
+msgstr "Noklikšķiniet uz šīs pogas, lai <b>tuvinātu</b> izvēlēto reģionu."
 
 #: kmag.cpp:192
 #, kde-format
@@ -388,7 +388,7 @@ msgid ""
 "Current zoomed image saved to\n"
 "%1"
 msgstr ""
-"Pašlaik pietuvinātais attēls ir saglabāts kā\n"
+"Pašlaik tuvinātais attēls ir saglabāts kā\n"
 "%1"
 
 #: kmag.cpp:576 kmag.cpp:586
@@ -502,8 +502,8 @@ msgid ""
 "This is the main window which shows the contents of the selected region. The "
 "contents will be magnified according to the zoom level that is set."
 msgstr ""
-"Šis ir galvenais logs, kurā ir redzams pietuvinātā apgabala saturs. Saturs "
-"tiks pietuvināts līdz noteiktajai tuvināšanas pakāpei."
+"Šis ir galvenais logs, kurā ir redzams atlasītā apgabala saturs. Saturs tiks "
+"palielināts atbilstoši iestatītajai tālummaiņas pakāpei."
 
 #: main.cpp:39
 #, kde-format
